@@ -1,33 +1,46 @@
 [tool.poetry]
-name = "data-base-sql"
-version = "0.1.0"
-description = "SQL Database project"
-authors = ["Your Name <you@example.com>"]
+name = "hh-vacancies-project"
+version = "1.0.0"
+description = "Проект по БД: сбор вакансий с hh.ru"
+authors = ["Студент <student@example.com>"]
+package-mode = false
 
 [tool.poetry.dependencies]
 python = "^3.13"
-sqlalchemy = "^2.0.45"
-alembic = "^1.17.2"
-psycopg2-binary = "^2.9.11"
-pygithub = "^2.8.1"
-pydantic = "^2.12.5"
-pydantic-settings = "^2.12.0"
 requests = "^2.32.5"
 python-dotenv = "^1.2.1"
-structlog = "^25.5.0"
-python-dateutil = "^2.9.0.post0"
-sqlalchemy-utils = "^0.42.1"
-
-[tool.poetry.group.lint.dependencies]
-flake8 = "^7.3"
-mypy = "^1.19"
-black = "^25.12"
-isort = "^7.0"
+psycopg = "^3.3.2"
+psycopg2-binary = "^2.9.11"
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^9.0"
-pytest-mock = "^3.15"
 pytest-cov = "^7.0"
+black = "^25.0"
+flake8 = "^7.0"
+mypy = "^1.15.0"
+types-requests = "2.32.4.20250913"
+types-psycopg2 = "2.9.21.20251012"
+
+[tool.black]
+line-length = 119
+target-version = ["py313"]
+skip-string-normalization = true
+include = "\\.pyi?$"
+extend-exclude = '''
+.*__pycache__.*
+\.git
+\.pytest_cache
+'''
+
+[tool.flake8]
+max-line-length = 119
+ignore = "E203,W503,E501"
+exclude = ".git,__pycache__,.pytest_cache,.venv"
+
+[tool.pytest.ini_options]
+addopts = "-v --tb=short"
+python_files = "test_*.py"
+testpaths = ["tests"]
 
 [build-system]
 requires = ["poetry-core"]
